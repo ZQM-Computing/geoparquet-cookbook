@@ -13,9 +13,11 @@
 <!-- markdownlint-enable MD033 -->
 <!-- ZQM-END -->
 
+## Purpose and scope
+
 A **GeoParquet cookbook for columnar geospatial data engineering and analytics**. Examples cover partitioning, predicate pushdown, geometry and CRS metadata, and interoperability with DuckDB, Apache Spark, Polars, and GeoPandas. The current Spark example validates Parquet reads and Hive partition handling; it does not execute spatial operations with Apache Sedona. Designed for data engineers and GIS developers building portable analytical pipelines; validate schema/version compatibility, metadata preservation, and performance on your own data because benchmark results depend on the environment and workload.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public.
 
@@ -88,7 +90,7 @@ python -m pytest
 
 The `[cog]` and `[spark]` extras are optional and are described below. The `[all]` extra installs a broader set of integrations and may be substantially heavier.
 
-## Quick Start
+## Quickstart
 
 ```python
 from pathlib import Path
@@ -157,7 +159,7 @@ runtime; validate results and performance on representative data before use.
 | 05 | Spark Integration | PySpark | Parquet reads, Hive partition values, row-count conservation |
 | 06 | Performance | Polars / DuckDB / GeoPandas | Benchmarks, file size, query latency |
 
-## Dependencies
+## Prerequisites
 
 - Python >= 3.10
 - `duckdb` >= 1.0
@@ -222,7 +224,7 @@ part of the default dependency set because PySpark is an optional extra.
 - [proxmox-ceph-operations](https://github.com/ZQM-Computing/proxmox-ceph-operations) — Proxmox VE + Ceph operations runbooks: health checks, backup discipline, OSD replacement, upgrade checklists
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for all ZQM geospatial pattern repos
 
-## Documentation and validation
+## Validation
 
 For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
 
