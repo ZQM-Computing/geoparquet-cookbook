@@ -13,7 +13,7 @@
 <!-- markdownlint-enable MD033 -->
 <!-- ZQM-END -->
 
-A **GeoParquet cookbook for columnar geospatial data engineering and analytics**. Examples cover partitioning, predicate pushdown, geometry and CRS metadata, and interoperability with DuckDB, Apache Spark, Polars, and GeoPandas. Designed for data engineers and GIS developers building portable analytical pipelines; validate schema/version compatibility, metadata preservation, and performance on your own data because benchmark results depend on the environment and workload.
+A **GeoParquet cookbook for columnar geospatial data engineering and analytics**. Examples cover partitioning, predicate pushdown, geometry and CRS metadata, and interoperability with DuckDB, Apache Spark, Polars, and GeoPandas. The current Spark example validates Parquet reads and Hive partition handling; it does not execute spatial operations with Apache Sedona. Designed for data engineers and GIS developers building portable analytical pipelines; validate schema/version compatibility, metadata preservation, and performance on your own data because benchmark results depend on the environment and workload.
 
 ## Repository role and status
 
@@ -154,7 +154,7 @@ runtime; validate results and performance on representative data before use.
 | 02 | Partitioning | GeoPandas / Polars | Hive partitioning, spatial index |
 | 03 | Predicate Pushdown | DuckDB / Polars | Row-group filtering, bloom filters |
 | 04 | DuckDB Integration | DuckDB + geoparquet extension | In-process analytics, httpfs, spatial index |
-| 05 | Spark Integration | PySpark + Apache Sedona | Distributed GeoParquet, spatial joins |
+| 05 | Spark Integration | PySpark | Parquet reads, Hive partition values, row-count conservation |
 | 06 | Performance | Polars / DuckDB / GeoPandas | Benchmarks, file size, query latency |
 
 ## Dependencies
@@ -189,9 +189,10 @@ installation hint when these optional packages are unavailable.
 
 The Spark example is an executable Parquet/Hive-partitioning integration check.
 It validates that all 1,000 fixture rows are accounted for and reports the
-residential partition summary. Spark reads the geometry column as stored
-Parquet data; geometry operations require a spatial engine such as Apache
-Sedona and are intentionally not presented as native Spark SQL behavior.
+residential partition summary. The example reads and retains the `geom` column as stored Parquet data but
+does not decode it into a spatial type or run spatial predicates/joins.
+Apache Sedona or another compatible spatial engine would be an additional
+integration, not a dependency or demonstrated capability in this example.
 
 Run the producer before the Spark consumer:
 
