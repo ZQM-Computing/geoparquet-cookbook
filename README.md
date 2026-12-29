@@ -228,6 +228,33 @@ For setup instructions, reproducible examples, data provenance, CRS/SRID assumpt
 
 The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
 
+## Coordinate reference systems and spatial semantics
+
+GeoParquet stores geospatial metadata alongside Parquet data, including geometry encoding and CRS metadata where supplied. The examples demonstrate WKB geometry and metadata interoperability; they do not make every dataset's CRS valid or consistent automatically. Inspect the `geo` metadata and coordinate units after conversion, and explicitly transform data when a workflow requires a particular CRS. A successful Parquet read or predicate pushdown does not establish spatial accuracy.
+
+## Data provenance and licensing
+
+The tiny deterministic fixtures are synthetic and are used to validate schema, metadata, partitioning, and query patterns. They are not real property, infrastructure, or environmental observations. The real-data comparisons and performance examples must retain source, retrieval date, license, CRS, and transformation context when adapted. Repository code is MIT-licensed; Apache Parquet, DuckDB, Polars, GeoPandas, PyArrow, optional Spark/COG dependencies, and external datasets retain their own licenses and terms.
+
+## Performance and operational limits
+
+The measured format-performance stories are workload-specific observations, not universal savings or query-speed guarantees. Geometry complexity, selected columns, partition strategy, compression, metadata layout, engine versions, cache state, and storage medium affect results. The Spark example validates Parquet reads and Hive partition handling; it does not run spatial operations with Apache Sedona. Benchmark representative data before choosing a format or deployment layout.
+
+## Security
+
+Treat Parquet files, metadata, and source paths as untrusted inputs. Review remote asset URLs and file paths before running optional integrations; keep credentials and private datasets out of source control and generated artifacts. Do not assume columnar storage or geometry aggregation anonymizes sensitive location data. Report vulnerabilities through the repository's private reporting channel if configured; otherwise use GitHub's private vulnerability reporting.
+
+## Relationships
+
+- **Embedded spatial analytics:** [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) demonstrates DuckDB Spatial query patterns.
+- **Server-side storage:** [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) covers PostgreSQL/PostGIS patterns.
+- **Raster assets:** [cog-cookbook](https://github.com/ZQM-Computing/cog-cookbook) covers Cloud Optimized GeoTIFF workflows.
+- **Index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is a documentation index; links do not imply shared runtime dependencies.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. The package metadata currently allows Python 3.10+; CI installs Python 3.12 on its configured self-hosted Linux runner. Current CI checks and dated benchmark artifacts apply only to the tested commit and environment. Markdown-only changes are excluded by workflow path filters, so a README update may not trigger the CI workflow.
+
 ## License
 
 MIT — see [LICENSE](https://github.com/ZQM-Computing/geoparquet-cookbook/blob/main/LICENSE).
