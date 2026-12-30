@@ -12,6 +12,7 @@ The project declares Python 3.10+ and dependencies/extras in `pyproject.toml`. C
 Create a project-local environment:
 
 Linux/macOS:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -22,6 +23,7 @@ python -m pytest
 ```
 
 Windows PowerShell:
+
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1

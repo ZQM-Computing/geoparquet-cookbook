@@ -13,7 +13,6 @@
 <!-- markdownlint-enable MD033 -->
 <!-- ZQM-END -->
 
-
 ## Purpose and scope
 
 A **GeoParquet cookbook for columnar geospatial data engineering and analytics**. Examples cover partitioning, predicate pushdown, geometry and CRS metadata, and interoperability with DuckDB, Apache Spark, Polars, and GeoPandas. The current Spark example validates Parquet reads and Hive partition handling; it does not execute spatial operations with Apache Sedona. Designed for data engineers and GIS developers building portable analytical pipelines; validate schema/version compatibility, metadata preservation, and performance on your own data because benchmark results depend on the environment and workload.
@@ -150,12 +149,20 @@ geoparquet-cookbook/
 
 ### Usage
 
-After [Installation](#installation), run the [Quick Start](#quick-start), then
+After [Installation](#installation), run the [Quick Start](#quickstart), then
 review the [Examples](#examples). Examples differ in their runtime needs and
 maturity: some require optional extras, Java/Spark, or a spatial extension, and
 some are demonstrations rather than production-ready pipeline components.
 Adapt them to your schema, CRS, data volume, security requirements, and target
 runtime; validate results and performance on representative data before use.
+
+```bash
+python examples/01-creation/run.py
+
+# Optional: create a COG (requires the `[cog]` extra; see below)
+python -m pip install -e ".[cog]"
+python examples/01-cog-creation/run.py
+```
 
 ### Examples
 
@@ -227,8 +234,6 @@ The measured format-performance stories are workload-specific observations, not 
 Treat Parquet files, metadata, and source paths as untrusted inputs. Review remote asset URLs and file paths before running optional integrations; keep credentials and private datasets out of source control and generated artifacts. Do not assume columnar storage or geometry aggregation anonymizes sensitive location data. Report vulnerabilities through the repository's private reporting channel if configured; otherwise use GitHub's private vulnerability reporting.
 
 ## Relationships
-
-### Relationships
 
 - **Embedded spatial analytics:** [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) demonstrates DuckDB Spatial query patterns.
 - **Server-side storage:** [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) covers PostgreSQL/PostGIS patterns.
