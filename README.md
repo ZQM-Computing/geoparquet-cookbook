@@ -156,6 +156,14 @@ some are demonstrations rather than production-ready pipeline components.
 Adapt them to your schema, CRS, data volume, security requirements, and target
 runtime; validate results and performance on representative data before use.
 
+```bash
+python examples/01-creation/run.py
+
+# Optional: create a COG (requires the `[cog]` extra; see below)
+python -m pip install -e ".[cog]"
+python examples/01-cog-creation/run.py
+```
+
 ### Examples
 
 | # | Topic | Engine | Key Concepts |
