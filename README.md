@@ -47,7 +47,7 @@ See [docs/installation.md](docs/installation.md) for software setup, platform pr
 ## Prerequisites
 
 - Python >= 3.10
-- `duckdb` >= 1.0
+- `duckdb` == 1.5.6 (pinned in `pyproject.toml`)
 - `polars` >= 1.0
 - `geopandas` >= 1.0
 - `pyarrow` >= 15.0
@@ -178,10 +178,7 @@ Cloud-Optimized GeoTIFF, validates the COG layout, and writes the raster
 footprint and asset name to GeoParquet. It does not require external data.
 
 ```bash
-pip install -e ".[cog]"
-python examples/01-creation/run.py
-
-# Optional: create a COG and index its footprint (requires the [cog] extra)
+python -m pip install -e ".[cog]"
 python examples/01-cog-creation/run.py
 ```
 
@@ -200,13 +197,12 @@ integration, not a dependency or demonstrated capability in this example.
 Run the producer before the Spark consumer:
 
 ```bash
-pip install -e ".[spark]"
+python -m pip install -e ".[spark]"
 python examples/02-partitioning/run.py
 spark-submit examples/05-spark-integration/run.py
 ```
 
-The example requires a working Java runtime and Spark installation. It is not
-part of the default dependency set because PySpark is an optional extra.
+The example requires Java 17 or later, a working `JAVA_HOME`, and the `spark-submit` executable installed by the optional PySpark extra. Verify them with `java -version`, `echo "$JAVA_HOME"` (PowerShell: `$env:JAVA_HOME`), and `spark-submit --version`. On Windows, use a supported terminal with Java on `PATH`; the repository does not supply a separate Spark cluster. It is not part of the default dependency set.
 
 ## Validation
 
