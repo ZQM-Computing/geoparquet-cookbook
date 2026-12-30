@@ -40,6 +40,10 @@ Built for **data engineers** and **data scientists** who need interoperable geos
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification. No production deployment is declared to depend on it. The ZQM Observatory consumes a pinned synthetic GeoParquet/DuckDB handoff in CI; that test integration is not a production runtime dependency.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - Python >= 3.10
